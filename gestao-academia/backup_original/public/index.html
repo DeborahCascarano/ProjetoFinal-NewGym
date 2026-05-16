@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Gym - Painel</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>New Gym</h1>
+      <span id="apiStatus" class="badge">API: verificando...</span>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Cadastrar Modalidade</h2>
+        <form id="modalidadeForm" class="form-grid">
+          <input id="modalidadeNome" placeholder="Nome (ex: crossfit)" required />
+          <button type="submit">Salvar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Cadastrar Plano</h2>
+        <form id="planoForm" class="form-grid">
+          <input id="planoNome" placeholder="Nome do plano" required />
+          <input id="planoMensalidade" type="number" step="0.01" placeholder="Mensalidade" required />
+          <select id="planoNivel" required>
+            <option value="">Nível de acesso</option>
+            <option value="1">Comum</option>
+            <option value="2">Premium</option>
+          </select>
+          <button type="submit">Salvar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Cadastrar Aluno</h2>
+        <form id="alunoForm" class="form-grid">
+          <input id="alunoNome" placeholder="Nome do aluno" required />
+          <input id="alunoCpf" placeholder="CPF (somente números)" required />
+          <input id="alunoDataNasc" type="date" required />
+          <select id="alunoPlano" required>
+            <option value="">Selecione um plano</option>
+          </select>
+          <button type="submit">Salvar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Dados Cadastrados</h2>
+        <div class="actions">
+          <button id="reloadData" type="button">Atualizar Listas</button>
+          <button id="clearData" type="button" style="background: #991b1b;">Apagar Dados</button>
+        </div>
+        <div class="lists">
+          <div>
+            <h3>Modalidades</h3>
+            <ul id="modalidadesList"></ul>
+          </div>
+          <div>
+            <h3>Planos</h3>
+            <ul id="planosList"></ul>
+          </div>
+          <div>
+            <h3>Alunos</h3>
+            <ul id="alunosList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
